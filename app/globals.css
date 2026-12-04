@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --background: #080808;
+  --foreground: #f3ecd2;
+  --crimson: #d92323;
+  --grid-line: rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-pitch: #080808;
+  --color-cream: #f3ecd2;
+  --color-crimson: #d92323;
+  --color-grid: rgba(255, 255, 255, 0.08);
+  --font-display: var(--font-display), "Bebas Neue", sans-serif;
+  --font-sans: var(--font-sans), "Space Grotesk", sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: #080808;
+  color: #f3ecd2;
+  overflow-x: hidden;
+}
+
+[data-divider-line] {
+  background: linear-gradient(
+    90deg,
+    rgba(217, 35, 35, 0.85) 0%,
+    rgba(255, 255, 255, 0.14) 38%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+}
+
+::selection {
+  background-color: #d92323;
+  color: #f3ecd2;
+}
+
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Architectural 1px grid surface */
+.cinema-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 25% 33.3333%;
+}
+
+/* 35mm sprocket perforation track for bottom marquee */
+.film-sprockets {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 12px,
+    rgba(243, 236, 210, 0.16) 12px,
+    rgba(243, 236, 210, 0.16) 18px,
+    transparent 18px,
+    transparent 30px
+  );
+}
+
+@keyframes filmMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-film-marquee {
+  animation: filmMarquee 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-film-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth reduced-motion safeguard */
+@media (prefers-reduced-motion: reduce) {
+  .animate-film-marquee {
+    animation: none;
+  }
+}
